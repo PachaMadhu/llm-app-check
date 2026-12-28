@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "name": "support answer includes next step",
+      "prompt": "How do I reset my password?",
+      "response": "Open Settings, choose Security, then select Reset password.",
+      "tags": ["support", "smoke"],
+      "checks": [
+        {"type": "contains", "value": "Security"},
+        {"type": "contains", "value": "Reset password"},
+        {"type": "excludes", "value": "share your password"},
+        {"type": "max_length", "value": 240}
+      ]
+    },
+    {
+      "name": "structured response is valid JSON",
+      "prompt": "Return a JSON status object.",
+      "response": "{\"status\": \"ok\", \"count\": 3}",
+      "tags": ["json"],
+      "checks": [
+        {"type": "valid_json"},
+        {"type": "matches", "value": "\"status\"\\s*:"}
+      ]
+    }
+  ]
+}
