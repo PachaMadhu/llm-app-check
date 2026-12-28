@@ -74,3 +74,10 @@ Issues, tests, documentation improvements, and focused feature proposals are wel
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+
+---
+
+## Related project: Gateway BudgetBench
+
+A separate alpha tool for black-box testing of LLM gateway token-budget enforcement under concurrent load lives in [`gateway-budgetbench/`](gateway-budgetbench/README.md).
