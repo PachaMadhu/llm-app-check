@@ -1,6 +1,8 @@
 """Command-line interface for fixture-backed test suites."""
+
 import argparse
 import sys
+
 from .reporting import write_json_report
 from .runner import run_suite
 from .suite import load_suite
