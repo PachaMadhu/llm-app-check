@@ -1,7 +1,9 @@
 """Load fixture-backed suites from JSON files."""
+
 import json
 from pathlib import Path
 from typing import Any
+
 from .assertions import contains, excludes, matches, max_length, valid_json
 from .models import LLMTestCase
 
@@ -23,9 +25,15 @@ def load_suite(path: str | Path) -> list[LLMTestCase]:
         specs = item.get("checks", [])
         if not isinstance(specs, list):
             raise ValueError(f"checks in case {index} must be an array")
-        cases.append(LLMTestCase(item["name"], item["prompt"], item["response"],
-                                 [_build_check(spec, index) for spec in specs],
-                                 item.get("tags", [])))
+        cases.append(
+            LLMTestCase(
+                item["name"],
+                item["prompt"],
+                item["response"],
+                [_build_check(spec, index) for spec in specs],
+                item.get("tags", []),
+            )
+        )
     return cases
 
 
